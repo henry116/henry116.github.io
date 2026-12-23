@@ -33,10 +33,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 ### Milestone 1: Astro skeleton
 - [~] Understand package management (npm, `package.json`)
 - [x] Scaffold an Astro project with TypeScript (strict)
-- [ ] Understand the project layout: `src/pages`, `src/components`, `src/layouts`, `public/`
-- [ ] Build a base layout (`<head>`, metadata, navigation, footer)
-- [ ] Create Home, About, Projects, and Blog pages
-- [ ] Run the dev server and production build locally
+- [~] Understand the project layout: `src/pages`, `src/components`, `src/layouts`, `public/`
+- [~] Build a base layout (`<head>`, metadata, navigation, footer)
+- [~] Create Home, About, Projects, and Blog pages
+- [x] Run the dev server and production build locally
 
 ### Milestone 2: Styling with Tailwind
 - [ ] Add Tailwind and understand utility-first CSS
@@ -97,6 +97,13 @@ _Add a short note in your own words when you finish each concept._
 - `.gitignore`: ignoring a specific untracked file
 - Remotes, `origin`, and pushing with an upstream branch
 - Conventional Commits: lowercase type, colon, short description
+- File-based routing: each file in `src/pages` becomes a page
+- Frontmatter runs at build time; only the resulting HTML reaches visitors
+
+### Needs review
+- Lockfile vs. `node_modules/`: explained, not yet answered in my own words
+- Layouts and `<slot />`: page content goes directly in `<body>`, not inside a heading
+- Props: the page sends `title="..."`, the layout receives it with `Astro.props` and prints `{title}` (Claude finished this step, so practice it again)
 
 ## Problems and solutions
 
@@ -127,5 +134,9 @@ _Add a short note in your own words when you finish each concept._
 - Merged `PROGRESS.md` into this file.
 - Committed the starter files.
 - Ran `npm install` (185 packages) and triaged the audit warnings (see Problems and solutions).
-- Next: commit `package-lock.json` and `PROJECT.md`, explain why the lockfile is committed but `node_modules/` is not, then start the dev server.
+- Committed the lockfile and ran the dev server; the starter page loads at `localhost:4321`.
+- Edited the homepage: a frontmatter variable used in `<title>` and `<h1>`.
+- Committed the homepage. Created `src/layouts/BaseLayout.astro` and `src/pages/about.astro`, which uses it with a `title` prop.
+- Next: commit any remaining changes, then move `index.astro` onto `BaseLayout` myself (props and slot practice).
+- After that: add About page content, then a navigation bar component.
 - Later: rewrite `README.md`, rename `astro-starter` in `package.json`.
