@@ -18,7 +18,7 @@ A personal site for a cybersecurity portfolio and technical writing, built to le
 
 - OS: Windows 11
 - Node.js v24.19.0, npm 12.2.3, Git 2.55.0
-- Project folder: `F:\Henry Blog` (no Git repository yet)
+- Project folder: `F:\Henry Blog`
 
 ## Roadmap
 
@@ -26,12 +26,13 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ### Milestone 0: Foundations
 - [ ] Understand how the stack fits together (static site generation, build vs. runtime)
-- [ ] Set Git identity, initialize the repository, write `.gitignore`
-- [ ] Learn the commit message convention (Conventional Commits)
-- [ ] Create the GitHub repository and push the first commit
+- [x] Set Git identity, initialize the repository, write `.gitignore`
+- [~] Learn the commit message convention (Conventional Commits)
+- [x] Create the GitHub repository and push the first commit
 
 ### Milestone 1: Astro skeleton
-- [ ] Scaffold an Astro project with TypeScript (strict)
+- [~] Understand package management (npm, `package.json`)
+- [~] Scaffold an Astro project with TypeScript (strict)
 - [ ] Understand the project layout: `src/pages`, `src/components`, `src/layouts`, `public/`
 - [ ] Build a base layout (`<head>`, metadata, navigation, footer)
 - [ ] Create Home, About, Projects, and Blog pages
@@ -74,6 +75,13 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Accessibility and Lighthouse audit
 - [ ] Never commit secrets; review what's public
 
+### Content to write
+- [ ] SCARE CTF write-up
+- [ ] Purple v Purple write-up
+- [ ] Pi-hole homelab
+- [ ] Wazuh project
+- [ ] CyberForce tryout experience
+
 ### Stretch goals
 - [ ] Search (Pagefind)
 - [ ] View transitions
@@ -84,14 +92,32 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 
 _Add a short note in your own words when you finish each concept._
 
+- Git flow: working directory, staging area, repository
+- Reviewing changes with `git diff` and `git show`
+- `.gitignore`: ignoring a specific untracked file
+- Remotes, `origin`, and pushing with an upstream branch
+
+### Needs review
+- Conventional Commits (use both a lowercase type and a description)
+
+## Problems and solutions
+
+- `.gitignore` missed `.env.local` and `.env.development`. Solution: ignore `.env.*` and allow only `.env.example`.
+
 ## Decisions log
 
 | Date       | Decision | Reason |
 | ---------- | -------- | ------ |
 | 2026-12-22 | Use Astro static output on GitHub Pages | Free, fast, no server to secure |
+| 2026-12-22 | Name the repository `henry116.github.io` | GitHub Pages serves the site at the root address |
+| 2026-12-22 | Keep `CLAUDE.md` local, ignored by Git | Personal tool instructions, not part of the site |
+| 2026-12-22 | Track progress in `PROJECT.md` only | One file for the roadmap and progress; replaces `PROGRESS.md` |
 
 ## Session log
 
 ### 2026-12-22
 - Wrote the roadmap and explained how the stack fits together.
-- Next: Milestone 0, Git setup.
+- Set up Git, improved `.gitignore`, created the GitHub repository and pushed `main`.
+- Scaffolded the minimal Astro starter in `F:\astro-starter` (dependencies not installed, not yet moved into this repository).
+- Merged `PROGRESS.md` into this file.
+- Next: explain `package.json`, move the starter files into this repository, then run `npm install`.
