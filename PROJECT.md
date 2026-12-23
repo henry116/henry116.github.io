@@ -27,12 +27,12 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 ### Milestone 0: Foundations
 - [ ] Understand how the stack fits together (static site generation, build vs. runtime)
 - [x] Set Git identity, initialize the repository, write `.gitignore`
-- [~] Learn the commit message convention (Conventional Commits)
+- [x] Learn the commit message convention (Conventional Commits)
 - [x] Create the GitHub repository and push the first commit
 
 ### Milestone 1: Astro skeleton
 - [~] Understand package management (npm, `package.json`)
-- [~] Scaffold an Astro project with TypeScript (strict)
+- [x] Scaffold an Astro project with TypeScript (strict)
 - [ ] Understand the project layout: `src/pages`, `src/components`, `src/layouts`, `public/`
 - [ ] Build a base layout (`<head>`, metadata, navigation, footer)
 - [ ] Create Home, About, Projects, and Blog pages
@@ -96,13 +96,18 @@ _Add a short note in your own words when you finish each concept._
 - Reviewing changes with `git diff` and `git show`
 - `.gitignore`: ignoring a specific untracked file
 - Remotes, `origin`, and pushing with an upstream branch
-
-### Needs review
-- Conventional Commits (use both a lowercase type and a description)
+- Conventional Commits: lowercase type, colon, short description
 
 ## Problems and solutions
 
 - `.gitignore` missed `.env.local` and `.env.development`. Solution: ignore `.env.*` and allow only `.env.example`.
+
+### Open: 5 `npm audit` vulnerabilities (checked 2026-12-22, astro 7.5.3)
+- Source: `css-what` and `domutils`, pulled in through `astro → svgo → css-select`.
+- Risk: low. They run at build time on input I control; visitors only get static files.
+- Do not run `npm audit fix --force`: it downgrades Astro to 5.15.9.
+- Recheck every few weeks and before the first deploy: `npm update`, then `npm audit`.
+- Reassess if I use untrusted SVGs, switch to server rendering, or `npm audit` reports something new.
 
 ## Decisions log
 
@@ -120,4 +125,7 @@ _Add a short note in your own words when you finish each concept._
 - Set up Git, improved `.gitignore`, created the GitHub repository and pushed `main`.
 - Scaffolded the minimal Astro starter and moved it into this repository (dependencies not installed yet). Kept the existing `.gitignore`.
 - Merged `PROGRESS.md` into this file.
-- Next: explain `package.json`, commit the starter files, then run `npm install`.
+- Committed the starter files.
+- Ran `npm install` (185 packages) and triaged the audit warnings (see Problems and solutions).
+- Next: commit `package-lock.json` and `PROJECT.md`, explain why the lockfile is committed but `node_modules/` is not, then start the dev server.
+- Later: rewrite `README.md`, rename `astro-starter` in `package.json`.
