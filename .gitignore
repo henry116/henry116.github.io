@@ -1,37 +1,31 @@
-# Build Output
+# Build output
 dist/
 .astro/
 
-# Dependencies 
+# Dependencies
 node_modules/
 
 # Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-*.log
 
-# Environment variables
+# Environment variables (never commit secrets)
 .env
-.env.production
+.env.*
 *.env
+!.env.example
 
-# macOS-specific
+# OS files
 .DS_Store
+Thumbs.db
+Desktop.ini
 
 # IDE settings
 .idea/
 *.code-workspace
 
-# Astro-specific generated files
-packages/**/test/**/fixtures/**/.astro/
-packages/**/test/**/fixtures/**/env.d.ts
-examples/**/.astro/
-examples/**/env.d.ts
-
-# Other cache and temp files
+# Caches
 .eslintcache
-.turbo/
-.pnpm-store/
-.vscode-test/
