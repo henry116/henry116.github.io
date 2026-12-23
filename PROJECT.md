@@ -118,6 +118,6 @@ _Add a short note in your own words when you finish each concept._
 ### 2026-12-22
 - Wrote the roadmap and explained how the stack fits together.
 - Set up Git, improved `.gitignore`, created the GitHub repository and pushed `main`.
-- Scaffolded the minimal Astro starter in `F:\astro-starter` (dependencies not installed, not yet moved into this repository).
+- Scaffolded the minimal Astro starter and moved it into this repository (dependencies not installed yet). Kept the existing `.gitignore`.
 - Merged `PROGRESS.md` into this file.
-- Next: explain `package.json`, move the starter files into this repository, then run `npm install`.
+- Next: explain `package.json`, commit the starter files, then run `npm install`.
